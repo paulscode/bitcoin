@@ -69,6 +69,7 @@ add_library(bitcoinkernel
   ../util/fs_helpers.cpp
   ../util/hasher.cpp
   ../util/mempressure.cpp
+  ../util/ioprio.cpp
   ../util/moneystr.cpp
   ../util/rbf.cpp
   ../util/signalinterrupt.cpp
@@ -99,6 +100,11 @@ target_link_libraries(bitcoin_clientversion PRIVATE kernel_warn_interface)
 target_link_libraries(bitcoin_crypto PRIVATE kernel_warn_interface)
 target_link_libraries(leveldb PRIVATE kernel_warn_interface)
 target_link_libraries(crc32c PRIVATE kernel_warn_interface)
+
+target_compile_definitions(bitcoinkernel
+  PRIVATE
+    BUILDING_FOR_LIBBITCOINKERNEL
+)
 
 target_link_libraries(bitcoinkernel
   PRIVATE
