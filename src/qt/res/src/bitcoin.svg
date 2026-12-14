@@ -3,11 +3,21 @@
 <svg width="1in" height="1in" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <!-- Designers: Kurtis Stirling, Blissmode, Skyler, and Steven Hay
      License: MIT
+     Bitcoin Knobs: the disc is split into orange and gold along the dial's indicator (48 degrees through the dial
+     centre, 512,625), with a white index line continuing the pointer to the rim.
 -->
 <g id="icon">
-	<circle cx="512" cy="512" r="495" fill="#F7931A" stroke="#D27A0F" stroke-width="34"/>
+	<defs>
+		<clipPath id="disc"><circle cx="512" cy="512" r="495"/></clipPath>
+	</defs>
+	<circle cx="512" cy="512" r="495" fill="#F7931A"/>
+	<g clip-path="url(#disc)">
+		<polygon points="-1495.6,2854.3 2519.6,-1604.3 4748.8,403.3 733.7,4861.8" fill="#FDB52B"/>
+		<line x1="624.4" y1="500.2" x2="860.0" y2="238.6" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
+	</g>
+	<circle cx="512" cy="512" r="495" stroke="#D27A0F" stroke-width="34"/>
 	<g>
-		<use xlink:href="bitcoinknots-logo.svg#logo" />
+		<image x="144" y="122" width="773" height="773" xlink:href="bitcoinknots-logo.svg" />
 	</g>
 </g>
 </svg>
