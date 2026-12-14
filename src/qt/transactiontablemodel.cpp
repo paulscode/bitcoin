@@ -230,9 +230,9 @@ public:
         return nullptr;
     }
 
-    QString describe(interfaces::Node& node, interfaces::Wallet& wallet, TransactionRecord* rec, BitcoinUnit unit)
+    QString describe(interfaces::Node& node, interfaces::Wallet& wallet, TransactionRecord* rec, BitcoinUnit unit, const QFont& font_for_money)
     {
-        return TransactionDesc::toHTML(node, wallet, rec, unit);
+        return TransactionDesc::toHTML(node, wallet, rec, unit, font_for_money);
     }
 
     QString getTxHex(interfaces::Wallet& wallet, TransactionRecord *rec)
@@ -258,6 +258,7 @@ TransactionTableModel::TransactionTableModel(const PlatformStyle *_platformStyle
     priv->refreshWallet(walletModel->wallet());
 
     connect(walletModel->getOptionsModel(), &OptionsModel::displayUnitChanged, this, &TransactionTableModel::updateDisplayUnit);
+    connect(walletModel->getOptionsModel(), &OptionsModel::fontForMoneyChanged, this, &TransactionTableModel::updateDisplayUnit);
 }
 
 TransactionTableModel::~TransactionTableModel()
@@ -317,6 +318,9 @@ QString TransactionTableModel::formatTxStatus(const TransactionRecord *wtx) cons
         break;
     case TransactionStatus::Abandoned:
         status = tr("Abandoned");
+        break;
+    case TransactionStatus::AssumedConfirmed:
+        status = tr("%1 confirmations, pending verification of historical blocks").arg(wtx->status.depth);
         break;
     case TransactionStatus::Confirming:
         status = tr("Confirming (%1 of %2 recommended confirmations)").arg(wtx->status.depth).arg(TransactionRecord::RecommendedNumConfirmations);
@@ -457,6 +461,8 @@ QVariant TransactionTableModel::txStatusDecoration(const TransactionRecord *wtx)
         return QIcon(":/icons/transaction_0");
     case TransactionStatus::Abandoned:
         return QIcon(":/icons/transaction_abandoned");
+    case TransactionStatus::AssumedConfirmed:
+        return QIcon(":/icons/transaction_1");
     case TransactionStatus::Confirming:
         switch(wtx->status.depth)
         {
@@ -544,6 +550,12 @@ QVariant TransactionTableModel::data(const QModelIndex &index, int role) const
             return qint64(rec->credit + rec->debit);
         } // no default case, so the compiler can warn about missing cases
         assert(false);
+    case Qt::FontRole:
+        if (column == Amount) {
+            const BitcoinUnit display_unit = walletModel->getOptionsModel()->getDisplayUnit();
+            return walletModel->getOptionsModel()->getFontForMoney(display_unit);
+        }
+        break;
     case Qt::ToolTipRole:
         return formatTooltip(rec);
     case Qt::TextAlignmentRole:
@@ -573,7 +585,11 @@ QVariant TransactionTableModel::data(const QModelIndex &index, int role) const
     case DateRole:
         return QDateTime::fromSecsSinceEpoch(rec->time);
     case LongDescriptionRole:
-        return priv->describe(walletModel->node(), walletModel->wallet(), rec, walletModel->getOptionsModel()->getDisplayUnit());
+    {
+        const BitcoinUnit display_unit = walletModel->getOptionsModel()->getDisplayUnit();
+        const QFont font_for_money = walletModel->getOptionsModel()->getFontForMoney(display_unit);
+        return priv->describe(walletModel->node(), walletModel->wallet(), rec, display_unit, font_for_money);
+    }
     case AddressRole:
         return QString::fromStdString(rec->address);
     case LabelRole:
@@ -613,7 +629,14 @@ QVariant TransactionTableModel::data(const QModelIndex &index, int role) const
             return details;
         }
     case ConfirmedRole:
-        return rec->status.status == TransactionStatus::Status::Confirming || rec->status.status == TransactionStatus::Status::Confirmed;
+        switch (rec->status.status) {
+            case TransactionStatus::Status::AssumedConfirmed:
+            case TransactionStatus::Status::Confirming:
+            case TransactionStatus::Status::Confirmed:
+                return true;
+            default:
+                return false;
+        }
     case FormattedAmountRole:
         // Used for copy/export, so don't include separators
         return formatTxAmount(rec, false, BitcoinUnits::SeparatorStyle::NEVER);
