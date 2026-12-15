@@ -1,6 +1,20 @@
 Bitcoin Knobs SHA256
 ====================
 
+<!-- ks:charter -->
+**Bitcoin Knobs SHA256** is a Bitcoin full node for the SHA256 (Bitcoin) chain: Bitcoin Core with a series of stricter relay
+and mining policy patches on top. Most of those patches come from Bitcoin Knots, by Luke Dashjr and the Knots
+contributors, and are carried here with their original authorship. Consensus is identical to Bitcoin Core: this node
+accepts every block Bitcoin Core accepts and rejects nothing Bitcoin Core accepts — Bitcoin Core is the system of
+record for consensus. What differs is *policy*: what the node relays and what it mines follow stricter defaults (spam
+filters, fee floors, conservative block templates). Every default has a one-flag override and `-corepolicy=1` restores
+Bitcoin Core's policy. Nothing from BIP110/RDTS or the BLAKE2b proof-of-work change is included, and this project will
+never propose a soft fork, hard fork, or leave the SHA256 chain.
+
+Bitcoin Knobs SHA256 is an independent project. It is not affiliated with or endorsed by Bitcoin Knots or Luke Dashjr. Until
+December 2026 it was called "Bitcoin Knots SHA256"; it was renamed at Luke Dashjr's request.
+<!-- /ks:charter -->
+
 Signed, reproducible release binaries: <https://github.com/paulscode/knots-sha256/releases>
 
 What is Bitcoin Knobs SHA256?
