@@ -3,6 +3,7 @@
 <svg width="1in" height="1in" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <!-- Designers: Kurtis Stirling, Blissmode, Skyler, Luke Dashjr, and Steven Hay
      License: MIT
+     Bitcoin Knobs: split into orange and gold along the dial's indicator, with a white index line (as bitcoin.svg).
 -->
 <g id="icon">
 	<defs>
@@ -23,11 +24,17 @@ M132 231 c-35 0 -63 0 -64 -1 -2 0 -5 -1 -8 -1 -3 -1 -8 -3 -11 -4 -3 -2 -8 -6
 			<stop offset="0" stop-color="#feaa35"/>
 			<stop offset="1" stop-color="#de6e11"/>
 		</linearGradient>
+		<linearGradient id="gold" x1="0.5" y1="0" x2="0.5" y2="1">
+			<stop offset="0" stop-color="#ffc94d"/>
+			<stop offset="1" stop-color="#f5a51c"/>
+		</linearGradient>
 	</defs>
 	<g mask="url(#icon-mask)">
 		<rect width="830" height="830" x="97" y="97" fill="url(#gradient)"/>
 		<g transform="translate(512, 512) scale(0.875) translate(-512, -512)">
-			<use xlink:href="bitcoinknots-logo.svg#logo" />
+			<polygon points="-1495.6,2854.3 2519.6,-1604.3 4748.8,403.3 733.7,4861.8" fill="url(#gold)"/>
+			<line x1="624.4" y1="500.2" x2="860.0" y2="238.6" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
+			<image x="144" y="122" width="773" height="773" xlink:href="bitcoinknots-logo.svg" />
 		</g>
 	</g>
 </g>

@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Bitcoin Knots Security Policy
-    url: https://bitcoinknots.org/contact/
+  - name: Bitcoin Knobs SHA256 Security Policy
+    url: https://github.com/paulscode/knots-sha256/blob/HEAD/SECURITY.md
     about: View security policy
-  - name: Bitcoin Knots Website
-    url: https://bitcoinknots.org
-    about: User-oriented information
+  - name: Bitcoin Knobs SHA256 Releases
+    url: https://github.com/paulscode/knots-sha256/releases
+    about: Signed release binaries and release notes

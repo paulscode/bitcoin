@@ -1,7 +1,7 @@
 Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: Bitcoin Knots
-Upstream-Contact: Luke Dashjr <luke+knots+debian@dashjr.org>
-Source: https://github.com/bitcoinknots/bitcoin
+Upstream-Name: Bitcoin Knobs SHA256
+Upstream-Contact: Paul Lamb <https://github.com/paulscode/knots-sha256/issues>
+Source: https://github.com/paulscode/knots-sha256
 
 Files: *
 Copyright: 2009-2026, Bitcoin Core & Knots Developers

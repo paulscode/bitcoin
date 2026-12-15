@@ -1,7 +1,11 @@
-Contributing to Bitcoin Knots
-=============================
+Contributing to Bitcoin Knobs SHA256
+====================================
 
-The Bitcoin Knots project operates an open contributor model where anyone is
+Bitcoin Knobs SHA256 is maintained independently of Bitcoin Core and Bitcoin Knots. Report issues and open pull
+requests specific to it at <https://github.com/paulscode/knots-sha256>, not to those projects. Most of its policy patches come from Bitcoin
+Knots and are carried with their original authorship; a fix to one of them is best offered to Bitcoin Knots too.
+
+The Bitcoin Knobs SHA256 project operates an open contributor model where anyone is
 welcome to contribute towards development in the form of peer review, testing
 and patches. This document explains the practical process and guidelines for
 contributing.
@@ -282,11 +286,11 @@ workload on reviewing.
 "Decision Making" Process
 -------------------------
 
-The following applies to code changes to the Bitcoin Knots project (and related
+The following applies to code changes to the Bitcoin Knobs SHA256 project (and related
 projects such as libsecp256k1), and is not to be confused with overall Bitcoin
 Network Protocol consensus changes.
 
-Whether a pull request is merged into Bitcoin Knots rests with the project merge
+Whether a pull request is merged into Bitcoin Knobs SHA256 rests with the project merge
 maintainers and ultimately the project lead.
 
 Maintainers will take into consideration if a patch is in line with the general

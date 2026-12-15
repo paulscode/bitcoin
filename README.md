@@ -1,41 +1,32 @@
-Bitcoin Knots
-=============
+Bitcoin Knobs SHA256
+====================
 
-https://bitcoinknots.org
+Signed, reproducible release binaries: <https://github.com/paulscode/knots-sha256/releases>
 
-For an immediately usable, binary version of the Bitcoin Knots software, see
-the website.
-
-What is Bitcoin Knots?
+What is Bitcoin Knobs SHA256?
 ----------------------
 
-Bitcoin Knots connects to the Bitcoin peer-to-peer network to download and fully
+Bitcoin Knobs SHA256 connects to the Bitcoin peer-to-peer network to download and fully
 validate blocks and transactions. It also includes a wallet and graphical user
 interface, which can be optionally built.
 
-Further information about Bitcoin Knots is available in the [doc folder](/doc).
+Further information about Bitcoin Knobs SHA256 is available in the [doc folder](/doc).
 
 License
 -------
 
-Bitcoin Knots is released under the terms of the MIT license. See [COPYING](COPYING) for more
+Bitcoin Knobs SHA256 is released under the terms of the MIT license. See [COPYING](COPYING) for more
 information or see https://opensource.org/licenses/MIT.
 
 Development Process
 -------------------
 
-Development generally takes place as part of [Bitcoin Core](https://github.com/bitcoin/bitcoin), and is merged into
-Knots for each release.
+Development of Bitcoin's reference software takes place in [Bitcoin Core](https://github.com/bitcoin/bitcoin).
+Bitcoin Knobs SHA256 follows each Core release and carries its policy patch series on top; most of those patches come from
+[Bitcoin Knots](https://github.com/bitcoinknots/bitcoin), with their authors' names kept on every commit.
 
-Even if your pull request to Core is closed, or if your feature is not
-suitable for Core (eg, because it builds on a feature not supported in Core;
-relies on centralised services; etc), it may still be eligible for inclusion
-in Bitcoin Knots. In this case, a pull request may be opened on the
-[Knots GitHub](https://github.com/bitcoinknots/bitcoin) for review and consideration.
-When accepted, you are expected to maintain the submitted branch in your own
-repository, and it will be automatically merged into new releases of Knots.
-
-Developer IRC can be found on Freenode at #bitcoin-dev.
+Report problems specific to Bitcoin Knobs SHA256 in [this repository's issue tracker](https://github.com/paulscode/knots-sha256/issues), not to Bitcoin Core or
+Bitcoin Knots. Security issues: see [SECURITY.md](SECURITY.md).
 
 Testing
 -------
